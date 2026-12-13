@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Riverlight Particle Field",
+  "Description": "GPU simulation for the Riverlight particle-field exhibit.",
+  "Category": "Riverlight",
+  "CanContainContent": false,
+  "Modules": [
+    { "Name": "RiverlightFieldGpu", "Type": "Runtime", "LoadingPhase": "PostConfigInit" }
+  ]
+}

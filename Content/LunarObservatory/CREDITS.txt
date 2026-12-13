@@ -1,0 +1,10 @@
+Lunar Bastion observatory image credits
+
+Moon color atlas, CGI Moon Kit — NASA Scientific Visualization Studio, LRO LROC.
+https://svs.gsfc.nasa.gov/4720/
+
+Sun, SDO AIA 171 Å extreme ultraviolet in false color — NASA/Goddard Space Flight Center Scientific Visualization Studio, the SDO Science Team and the Virtual Solar Observatory.
+https://svs.gsfc.nasa.gov/3980/
+
+Mars, Viking Orbiter image mosaic — NASA/JPL-Caltech/USGS.
+https://science.nasa.gov/resource/mosaic-of-mars/

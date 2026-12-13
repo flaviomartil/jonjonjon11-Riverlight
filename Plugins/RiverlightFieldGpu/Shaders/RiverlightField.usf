@@ -1,0 +1,55 @@
+struct FParticleState
+{
+    float4 OffsetCm;
+    float4 VelocityCmPerSecond;
+};
+
+StructuredBuffer<float4> SpawnPositions;
+StructuredBuffer<FParticleState> InputParticles;
+RWStructuredBuffer<FParticleState> OutputParticles;
+RWTexture2D<float4> OutputOffsets;
+uint ParticleCount;
+uint OutputWidth;
+float3 SweepStartCm;
+float3 SweepEndCm;
+float DeltaSeconds;
+float RadiusCm;
+float AccelerationCmPerSecondSquared;
+float VelocityRetention;
+float MaxOffsetCm;
+
+[numthreads(THREADS_PER_GROUP, 1, 1)]
+void MainCS(uint3 DispatchId : SV_DispatchThreadID)
+{
+    uint Index = DispatchId.x;
+    if (Index >= ParticleCount)
+    {
+        return;
+    }
+
+    FParticleState Particle = InputParticles[Index];
+    float3 Position = SpawnPositions[Index].xyz + Particle.OffsetCm.xyz;
+    float3 Segment = SweepEndCm - SweepStartCm;
+    float AlongSegment = saturate(dot(Position - SweepStartCm, Segment) / max(dot(Segment, Segment), 1e-12));
+    float3 Radial = Position - (SweepStartCm + AlongSegment * Segment);
+    float Distance = length(Radial);
+    float Weight = saturate(1.0 - Distance / RadiusCm);
+
+    float3 Velocity = Particle.VelocityCmPerSecond.xyz * VelocityRetention;
+    Velocity += DeltaSeconds * AccelerationCmPerSecondSquared * Weight * Weight * Radial / max(Distance, 1e-8);
+    float3 Offset = Particle.OffsetCm.xyz + DeltaSeconds * Velocity;
+
+    float OffsetLength = length(Offset);
+    if (MaxOffsetCm > 0.0 && OffsetLength > MaxOffsetCm)
+    {
+        Offset *= MaxOffsetCm / OffsetLength;
+        Velocity = float3(0.0, 0.0, 0.0);
+    }
+
+    Particle.OffsetCm = float4(Offset, 0.0);
+    Particle.VelocityCmPerSecond = float4(Velocity, 0.0);
+    OutputParticles[Index] = Particle;
+    OutputOffsets[uint2(Index % OutputWidth, Index / OutputWidth)] = float4(Offset, length(Velocity));
+}
+#include "/Engine/Public/Platform.ush"
+

@@ -1,0 +1,20 @@
+{
+  "asset": "ESO 360-degree Milky Way photographic panorama",
+  "author": "Serge Brunier",
+  "credit": "ESO/S. Brunier",
+  "asset_page": "https://www.eso.org/public/images/eso0932a/",
+  "download": "https://cdn.eso.org/images/original/eso0932a.tif",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher_usage": "https://www.eso.org/public/outreach/copyright/",
+  "original_sha256": "10F209AB83E1FD89E7FA1ED70277FFC6ED19C43549F04EC637C6806D98AFF035",
+  "original_dimensions": [
+    6000,
+    3000
+  ],
+  "texture_dimensions": [
+    4096,
+    2048
+  ],
+  "adaptation": "AI-authored Photoshop automation applied a levels grade and sRGB resize. Unreal reorients the spherical photograph and layers procedural cyan-violet horizon glow. The photographed stars and Milky Way remain the ESO source."
+}

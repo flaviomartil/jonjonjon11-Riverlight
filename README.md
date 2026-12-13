@@ -10,9 +10,13 @@ In Riverlight, the countries of Earth are at peace. Students from across the wor
 
 We are building an original Unreal Engine game. The first district, **Current Exchange**, connects grounded martial arts, flight, rooftop traversal and breakable city structures. Our longer-term goal is a cooperative campus where exploration, reflection, sport, science and service are equally good reasons to visit.
 
-## The first public build
+## Start here
 
-The public edition is being assembled here in stages. The first target is a Windows desktop preview built with Unreal Engine 5.8.2, changelist 56702186. A clean rebuild, a walkthrough of the first encounter and an editable collection of visual studies are the first milestones. Live multiplayer, classroom use and physical headset support are longer-term work.
+- [Build the Windows game and host a practice session](Docs/BUILD.md) with Unreal Engine 5.8.2 CL 56702186. The editable project includes eight maps, C++ gameplay, the GPU plugin, shaders and project assets.
+- At the quiet arrival court press **Enter** to compare two jumps. For a shared exercise, form a team of two to four and synchronize the labelled plates.
+- [Walk through the Meridian Commons study](Concepts/Commons/README.md) or open its editable Blender scene. [Explore the concept gallery](Concepts/README.md) for a first look at the summer coast and practice clothing.
+
+The Development package has connected four separate processes on one PC, grounded all four characters and refused a fifth connection. This checks local networking. A remote internet session, input timing, classroom deployment and headset play still need their own tests.
 
 ## Build a piece with us
 
@@ -29,4 +33,4 @@ Read the [contribution guide](CONTRIBUTING.md) and [project roadmap](ROADMAP.md)
 
 ## Reuse and credits
 
-This is a public development preview. Project-wide licensing is pending the owner's selection. Individual third-party works retain their own terms. Please share original ideas in issues and wait for the published contribution terms before submitting code or art for inclusion.
+This is a public development preview. Project-wide licensing is pending the owner's selection. [Sources and third-party terms](THIRD_PARTY.md) cover engine examples, the ESO/S. Brunier night sky, NASA imagery, plants and surface materials. Please share original ideas in issues and wait for the published contribution terms before submitting code or art for inclusion.
