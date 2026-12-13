@@ -1,5 +1,9 @@
 # Riverlight · The Lattice Dojo
 
+![Concept painting of students arriving at the canal court under the Milky Way](Concepts/Illustrations/arrival.png)
+
+[Explore the illustrated world and design studies](Concepts/README.md)
+
 **A place to train together, ask a question, and try the answer in the world.**
 
 In Riverlight, the countries of Earth are at peace. Students from across the world meet at an open-air dojo above a canal. The same courtyard serves as a practice room, a physics lab and a place to sit with a friend under the Milky Way.
