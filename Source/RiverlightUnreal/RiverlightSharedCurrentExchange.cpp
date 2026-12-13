@@ -432,7 +432,7 @@ void ARiverlightSharedCurrentExchangeHUD::DrawHUD()
     const FLinearColor Caption(.83f, .92f, .96f);
     DrawRect(FLinearColor(.02f, .04f, .075f, .92f), 16, 16, Width, 128.f * Scale);
     DrawText(TEXT("CURRENT EXCHANGE"), Caption, 28, 23, Font, 1.18f * Scale);
-    const int32 Count = static_cast<int32>(FMath::CountBits(static_cast<uint64>(View.Connected)));
+    const int32 Count = static_cast<int32>(FMath::CountBits(static_cast<uint32>(View.Connected)));
     DrawText(FString::Printf(TEXT("Team drill   %d / %d    |    F10  %s"), Count, State->GetCapacity(),
         Seat == 0 ? TEXT("End session") : TEXT("Leave")), Caption, 28, 50, Font, .91f * Scale);
     DrawText(SeatLine + FString::Printf(TEXT("    |    Shared rounds %d"), View.Completed),

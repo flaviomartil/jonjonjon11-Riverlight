@@ -91,12 +91,12 @@ public:
     bool IsStandingAcademyXR() const;
     bool HasTimedFeedback() const { return GetWorld()->GetTimeSeconds() < FeedbackUntil && !Status.IsEmpty(); }
     FVector GetProjectedAimPoint() const;
+    bool IsJumpLabAvailable() const;
     void AppendJumpLabLines(TArray<FString>& Lines) const;
 
 private:
     void ToggleJumpLab();
     void UpdateJumpLab();
-    bool IsJumpLabAvailable() const;
     struct FJumpLab
     {
         bool bEnabled = false;

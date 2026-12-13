@@ -1,0 +1,29 @@
+RIVERLIGHT   /   THE LATTICE DOJO
+Current Exchange   ·   Windows desktop preview 1
+
+Read PLAYER-TERMS.txt before playing. Extract the entire ZIP to a fresh folder. This is an unsigned development preview for Windows x64 with DirectX 12. No Unreal Editor installation is needed to play. Keep the Windows folder intact.
+
+GO SOLO
+Run PLAY-NEON-SIEGE.cmd or open Windows\RiverlightUnreal.exe.
+Move with WASD. Press Space to jump. Hold F1 for controls at the arrival area. Press Enter to open or close Jump Lab. Stay in the quiet plaza to compare two jumps. A run-up can change the distance across the ground. The readings measure simulated movement, not personal fitness.
+
+PLAY WITH PEOPLE YOU TRUST
+Use the same build on every computer. The host must stay connected. The game starts in solo mode unless you ask to host or join. For the shared drill, open PowerShell in the extracted folder.
+
+Host on a trusted LAN
+.\Windows\RiverlightUnreal.exe -nohmd -RiverlightHost -port=7777
+
+Join that host by replacing HOST with its IPv4 address
+.\Windows\RiverlightUnreal.exe -nohmd -RiverlightJoin=HOST:7777
+
+For two windows on the same PC add -MULTIHOME=127.0.0.1 to the host command and use 127.0.0.1 for HOST. Alternatively, use the included PracticeRoom.ps1 with -HostRoom -LocalOnly or -Join 127.0.0.1 if scripts are already allowed.
+
+Find your named pad and move onto it. When everyone is ready, press F within the same four-second window. F10 returns to solo. Alt+F4 closes the game. Only the plate drill is shared. There is no native public matchmaking or access code. The host may receive addresses and device-derived names. Do not open your home network, post network details or share raw logs.
+
+PLAY FROM YOUR BROWSER
+https://riverlight-current-exchange-wwze1c.v2.appdeploy.ai/
+Choose Play together and share the invitation with one to three people. This separate browser game has five rounds. It does not connect to the Windows application.
+
+FEEDBACK AND CREDITS
+https://github.com/jonjonjon11/Riverlight/issues
+Please include what you tried, what you expected and what happened. Omit personal information. See THIRD_PARTY.md and Windows\NOTICES.txt for credits.

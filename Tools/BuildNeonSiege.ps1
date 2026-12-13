@@ -84,16 +84,18 @@ $CookDirectories = @($CookDirectories | Where-Object { Test-Path -LiteralPath (J
 $CookPaths = $CookDirectories | ForEach-Object { (Join-Path $Content $_).Replace('\', '/') }
 if ($Content.Contains('+')) { throw 'Use a checkout path without + because BuildCookRun separates cook directories with +.' }
 
-# -build includes the project Editor and the game. Leave iterative cooking off.
+# Pass executor flags at the top level of UBT, outside the UAT target strings.
+$Build = Join-Path $EngineRoot 'Engine\Build\BatchFiles\Build.bat'
+$CompilerOptions = @("-Project=$Project", '-WaitMutex', '-NoHotReloadFromIDE', '-MaxParallelActions=12', '-NoUBA')
 $Arguments = @(
     'BuildCookRun', "-project=$Project", '-noP4', '-platform=Win64', "-clientconfig=$Configuration",
-    '-build', '-cook', '-stage', '-pak', '-iostore', '-archive', "-archivedirectory=$Archive",
+    '-skipbuild', '-skipbuildeditor', '-cook', '-stage', '-pak', '-iostore', '-archive', "-archivedirectory=$Archive",
     "-cookdir=$($CookPaths -join '+')", '-AdditionalCookerOptions=-nullrhi -nosplash -NoLiveCoding -nohmd',
-    '-ubtargs=-NoHotReloadFromIDE -MaxParallelActions=12', '-unattended', '-utf8output'
+    '-unattended', '-utf8output'
 )
 if ($Configuration -eq 'Shipping') { $Arguments += '-nodebuginfo' }
 if ($DryRun) {
-    [ordered]@{ uat = $RunUAT; arguments = $Arguments; route = $LaunchURL; required_exports = $RequiredExports } | ConvertTo-Json
+    [ordered]@{ build = $Build; options = $CompilerOptions; targets = @('RiverlightUnrealEditor Win64 Development', "RiverlightUnreal Win64 $Configuration"); uat = $RunUAT; arguments = $Arguments; route = $LaunchURL; required_exports = $RequiredExports } | ConvertTo-Json
     return
 }
 
@@ -107,6 +109,10 @@ $InputHashes = [ordered]@{}
 foreach ($Name in $Inputs) {
     $InputHashes[$Name] = (Get-FileHash -LiteralPath (Join-Path $ProjectRoot $Name) -Algorithm SHA256).Hash
 }
+& $Build RiverlightUnrealEditor Win64 Development @CompilerOptions
+if ($LASTEXITCODE -ne 0) { throw "Editor target failed with exit code $LASTEXITCODE." }
+& $Build RiverlightUnreal Win64 $Configuration @CompilerOptions
+if ($LASTEXITCODE -ne 0) { throw "Game target failed with exit code $LASTEXITCODE." }
 & $RunUAT @Arguments
 if ($LASTEXITCODE -ne 0) { throw "BuildCookRun failed with exit code $LASTEXITCODE." }
 

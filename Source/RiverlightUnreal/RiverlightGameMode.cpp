@@ -1639,6 +1639,14 @@ void ARiverlightPlayerController::StopJump()
     }
     if (ACharacter* Surveyor = GetCharacter())
     {
+        // A quick tap can deliver press and release in a single input frame.
+        // Let movement consume the lab jump before clearing the request.
+        if (JumpLab.bEnabled && JumpLab.StartedAt == GetWorld()->GetTimeSeconds()
+            && Surveyor->GetCharacterMovement()->IsMovingOnGround())
+        {
+            GetWorldTimerManager().SetTimerForNextTick(Surveyor, &ACharacter::StopJumping);
+            return;
+        }
         Surveyor->StopJumping();
     }
 }
@@ -4086,7 +4094,8 @@ void ARiverlightHUD::DrawHUD()
                 return;
             }
             const float SectionWidth = FMath::Min(590.f * Scale, Canvas->SizeX - 2 * Margin);
-            const float FooterHeight = 236.f * Scale;
+            const bool bArrivalHelp = Player->IsJumpLabAvailable() && !Player->IsInputKeyDown(EKeys::F1);
+            const float FooterHeight = (bArrivalHelp ? 75.f : 236.f) * Scale;
             const float Bottom = Canvas->SizeY - Margin - FooterHeight;
             const FLinearColor Hot(1.0f, .28f, .24f);
             const FLinearColor Frost(.22f, .92f, 1.0f);
@@ -4137,35 +4146,48 @@ void ARiverlightHUD::DrawHUD()
                     Cream, TextX, Margin + 113 * Scale, Font, 1.04f * Scale);
             }
 
-            const float FooterWidth = FMath::Min(1050.f * Scale, Canvas->SizeX - 2 * Margin);
-            DrawRect(Ink, Margin, Bottom, FooterWidth, FooterHeight);
-            DrawRect(Hot, Margin, Bottom, 3 * Scale, FooterHeight);
-            DrawText(Combat->HasNeonWeapon()
-                ? TEXT("J / LMB / X Weapon light    I / RT Weapon power    RMB / B Guard    U / D-pad Down Grab")
-                : TEXT("J / LMB / X Low punch    I / RT High punch    RMB / B Guard    U / D-pad Down Grab"),
-                Cream, TextX, Bottom + 10 * Scale, Font, 1.16f * Scale);
-            DrawText(TEXT("WASD Move    Space / C Up / down    Shift / LT Boost    Ctrl Brake    G / L3 Lift"),
-                Frost, TextX, Bottom + 38 * Scale, Font, 1.03f * Scale);
-            DrawText(Combat->HasNeonWeapon()
-                ? TEXT("6 / D-pad Up Low kick    8 / D-pad Right Weapon lift    7 / R3 Drive kick")
-                : TEXT("6 / D-pad Up Low kick    8 / D-pad Right High kick    7 / R3 Drive kick"),
-                Cream, TextX, Bottom + 65 * Scale, Font, 1.10f * Scale);
-            DrawText(Combat->HasNeonWeapon()
-                ? TEXT("Hit and tap light again for a return   |   After air re-hit: I Drop / K Drive")
-                : TEXT("Direction + attack aims a fresh strike   |   J J J / J I J / J 6 I   |   6 6 6 / 6 8 6 / 6 J 8"),
-                Frost, TextX, Bottom + 89 * Scale, Font, .99f * Scale);
-            DrawText(TEXT("K / E / RB Smash    Q / D-pad Left Pursue    A / LB Climb / descend    R / Y Restart"),
-                Cream, TextX, Bottom + 113 * Scale, Font, 1.03f * Scale);
-            DrawText(TEXT("Boost + Jump along a wall to run    Jump toward a wall to rebound"),
-                Frost, TextX, Bottom + 139 * Scale, Font, .99f * Scale);
-            DrawText(TEXT("Z / X Sidestep    |    L3 + stick left / right    |    Jump at amber hurdles and ledges"),
-                Frost, TextX, Bottom + 158 * Scale, Font, .90f * Scale);
-            DrawText(TEXT("2 / View / Create Chi    Tap to fire    Hold to charge"),
-                Frost, TextX, Bottom + 177 * Scale, Font, .90f * Scale);
-            DrawText(TEXT("1 / LB + D-pad Right Cycle weapon    0 Stow"),
-                Frost, TextX, Bottom + 196 * Scale, Font, .93f * Scale);
-            DrawText(TEXT("Milky Way panorama: ESO/S. Brunier  |  CC BY 4.0  |  Graded for Riverlight"),
-                Cream, TextX, Bottom + 215 * Scale, Font, .86f * Scale);
+            if (bArrivalHelp)
+            {
+                const float HelpWidth = FMath::Min(725.f * Scale, Canvas->SizeX - 2 * Margin);
+                DrawRect(Ink, Margin, Bottom, HelpWidth, FooterHeight);
+                DrawRect(Frost, Margin, Bottom, 3 * Scale, FooterHeight);
+                DrawText(TEXT("WASD   Move      Space   Jump      G   Lift      Hold F1   All controls"),
+                    Cream, TextX, Bottom + 10 * Scale, Font, 1.18f * Scale);
+                DrawText(TEXT("Milky Way panorama: ESO/S. Brunier  |  CC BY 4.0  |  Graded for Riverlight"),
+                    Frost, TextX, Bottom + 43 * Scale, Font, .92f * Scale);
+            }
+            else
+            {
+                const float FooterWidth = FMath::Min(1050.f * Scale, Canvas->SizeX - 2 * Margin);
+                DrawRect(Ink, Margin, Bottom, FooterWidth, FooterHeight);
+                DrawRect(Hot, Margin, Bottom, 3 * Scale, FooterHeight);
+                DrawText(Combat->HasNeonWeapon()
+                    ? TEXT("J / LMB / X Weapon light    I / RT Weapon power    RMB / B Guard    U / D-pad Down Grab")
+                    : TEXT("J / LMB / X Low punch    I / RT High punch    RMB / B Guard    U / D-pad Down Grab"),
+                    Cream, TextX, Bottom + 10 * Scale, Font, 1.16f * Scale);
+                DrawText(TEXT("WASD Move    Space / C Up / down    Shift / LT Boost    Ctrl Brake    G / L3 Lift"),
+                    Frost, TextX, Bottom + 38 * Scale, Font, 1.03f * Scale);
+                DrawText(Combat->HasNeonWeapon()
+                    ? TEXT("6 / D-pad Up Low kick    8 / D-pad Right Weapon lift    7 / R3 Drive kick")
+                    : TEXT("6 / D-pad Up Low kick    8 / D-pad Right High kick    7 / R3 Drive kick"),
+                    Cream, TextX, Bottom + 65 * Scale, Font, 1.10f * Scale);
+                DrawText(Combat->HasNeonWeapon()
+                    ? TEXT("Hit and tap light again for a return   |   After air re-hit: I Drop / K Drive")
+                    : TEXT("Direction + attack aims a fresh strike   |   J J J / J I J / J 6 I   |   6 6 6 / 6 8 6 / 6 J 8"),
+                    Frost, TextX, Bottom + 89 * Scale, Font, .99f * Scale);
+                DrawText(TEXT("K / E / RB Smash    Q / D-pad Left Pursue    A / LB Climb / descend    R / Y Restart"),
+                    Cream, TextX, Bottom + 113 * Scale, Font, 1.03f * Scale);
+                DrawText(TEXT("Boost + Jump along a wall to run    Jump toward a wall to rebound"),
+                    Frost, TextX, Bottom + 139 * Scale, Font, .99f * Scale);
+                DrawText(TEXT("Z / X Sidestep    |    L3 + stick left / right    |    Jump at amber hurdles and ledges"),
+                    Frost, TextX, Bottom + 158 * Scale, Font, .90f * Scale);
+                DrawText(TEXT("2 / View / Create Chi    Tap to fire    Hold to charge"),
+                    Frost, TextX, Bottom + 177 * Scale, Font, .90f * Scale);
+                DrawText(TEXT("1 / LB + D-pad Right Cycle weapon    0 Stow"),
+                    Frost, TextX, Bottom + 196 * Scale, Font, .93f * Scale);
+                DrawText(TEXT("Milky Way panorama: ESO/S. Brunier  |  CC BY 4.0  |  Graded for Riverlight"),
+                    Cream, TextX, Bottom + 215 * Scale, Font, .86f * Scale);
+            }
 
             TArray<FString> BattleLines;
             const FString BattleStatus = Combat->GetCombatStatus();

@@ -1,0 +1,9 @@
+RIVERLIGHT  |  FREE WINDOWS PLAYTEST
+
+Please read before playing. If you agree, you may install and run this free preview for personal play and testing. If you do not agree, do not use the preview. These terms apply only to the packaged game. They do not change the separate licenses on third-party works or grant a general license to the project source or art.
+
+The Unreal Engine technology in this game is supplied in object code solely as an inseparable part of the game. Use it only to the extent necessary to play this preview. You may not extract it or incorporate it into another product, service or project under these terms.
+
+To the extent permitted by law, the preview is provided as is. The provider disclaims all representations, warranties, conditions and liabilities related to the licensed Unreal Engine technology, including implied warranties of merchantability, fitness for a particular purpose and non-infringement. This does not affect rights that applicable law does not allow to be excluded.
+
+See THIRD_PARTY.md and Windows/NOTICES.txt in this download for credits. The preview includes an experimental direct connection mode. Play only with people you trust. Participants may share network addresses and Unreal connection metadata, including computer-derived identifiers, with the host. Keep private information and connection logs out of public posts.
