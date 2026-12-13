@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Land on five rings and reset",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "Solo practice",
+      "pointer movement",
+      "five-ring finish and replay"
+    ],
+    "description": "A new visitor can play without signing in.",
+    "steps": [
+      "Open the app without a room link. Select Move to Jade ring and wait for 1 / 5.",
+      "Select the new Jade ring four more times, waiting for the score to change between moves.",
+      "Check for the finish dialog and select Play again."
+    ],
+    "expected": "The score advances to 5 / 5 and the replay starts at 0 / 5 with the Jade ring visible."
+  },
+  {
+    "name": "A landing on the wrong tile cannot score",
+    "viewport": "mobile",
+    "covers": [
+      "touch controls",
+      "invalid landing guardrail",
+      "accessible rings"
+    ],
+    "description": "Verify the free movement area and ring validation at phone size.",
+    "steps": [
+      "Start solo. Tap the center of the round court and wait for the avatar to stop.",
+      "Confirm the score is still 0 / 5. Tap Move to Jade ring and wait for the next ring."
+    ],
+    "expected": "The center landing scores nothing. The target landing increases the score to 1 / 5."
+  },
+  {
+    "name": "Two browsers open a court and exchange a signal",
+    "viewport": "desktop",
+    "covers": [
+      "GET /api/courts/:id",
+      "POST /api/subscriptions",
+      "POST /api/move",
+      "POST /api/subscriptions/remove",
+      "copy invite",
+      "live join and leave",
+      "synchronized scoring"
+    ],
+    "description": "Two independent participants advance a shared round together.",
+    "steps": [
+      "As host A select Play together. Copy the link, then select Return to court.",
+      "In a second browser B open the copied room link. Wait for both player counts to read 2/4.",
+      "As A select Move to Jade ring. Check the score stays 0 / 5 until B lands.",
+      "As B select Move to Amber ring. Wait for 1 / 5 on both screens.",
+      "As B select Leave room for solo practice."
+    ],
+    "expected": "The first score change reaches both screens without refreshing. A returns to 1/4 players and B sees Solo practice."
+  },
+  {
+    "name": "Open and leave an invitation on a phone",
+    "viewport": "mobile",
+    "covers": [
+      "single-player room cannot advance",
+      "mobile invite controls",
+      "return to solo"
+    ],
+    "description": "The invitation dialog stays readable and a room needs a partner.",
+    "steps": [
+      "Start in solo and tap Play together. Verify the room link field.",
+      "Select Return to court. Move to Jade ring and wait until it is marked.",
+      "Check 0 / 5 then tap Leave room for solo practice."
+    ],
+    "expected": "An unaccompanied player sees the request for a partner and returns to solo practice without a score."
+  },
+  {
+    "name": "Move with a keyboard",
+    "viewport": "desktop",
+    "covers": ["keyboard movement", "accessible movement action"],
+    "description": "Keyboard players can move freely and target a ring.",
+    "steps": [
+      "Focus the page and press the right arrow twice. Observe movement.",
+      "Tab to Move to Jade ring and press Enter."
+    ],
+    "expected": "The avatar moves right and the focused ring action advances one round."
+  }
+]

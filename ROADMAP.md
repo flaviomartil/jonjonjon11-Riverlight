@@ -2,6 +2,8 @@
 
 Each milestone ends with something a player can do and a second person can verify.
 
+The [full experience brief](Docs/MASTER-PROMPT.md) sets the delivery order. Begin with the arrival and a measured movement. Prove a shared drill, then a repair on Meridian Span. Use that crossing for the next city encounter before expanding into the seaside campus.
+
 ## 1 · Meet at Current Exchange
 
 Enter the city without immediate pressure. Cross the training court, try a jump, find the edge of the playable district, and return. A deliberate action starts the siege. The desktop route should survive a restart from a fresh install.

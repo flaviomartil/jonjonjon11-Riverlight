@@ -58,6 +58,8 @@ Set the promenade above the sand. Model one limestone arch, one glazed tile bord
 
 ## A shared thread
 
+[Open the editable Tidepool jacket and jade compass in Blender](Wardrobe/README.md) to study the diagonal cord, embroidered shoulder and split hem.
+
 ![Five practitioners in layered linen, a seated outfit, cloth swatches and the shared compass clasp](Illustrations/wardrobe.png)
 
 Start with a teal wrap and a split hem. Bake the wave pattern into a trim strip and reserve geometry for the edges, knot and clasp. Test reaching, landing and seated turns before adding fabric simulation. Shorten the seated cut near the wheel rim. Every palette should remain a choice independent of role, rank or body.

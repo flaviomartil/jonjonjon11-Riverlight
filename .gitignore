@@ -80,3 +80,6 @@ ArtSource/**/PrivateUnity/
 /Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_MRA.uasset
 /Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_N.uasset
 /Content/Characters/Mannequins/Textures/Shared/T_UE_Logo_M.uasset
+WebDrill/node_modules/
+WebDrill/dist/
+WebDrill/.env*
